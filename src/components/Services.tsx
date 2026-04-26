@@ -1,0 +1,62 @@
+"use client";
+
+import { motion } from "framer-motion";
+import { Cloud, Code, BarChart3, Shield, Settings, Brain } from "lucide-react";
+import { SERVICES } from "@/data/content";
+
+const ICON_MAP: Record<string, React.ElementType> = {
+  Cloud,
+  Code,
+  BarChart3,
+  Shield,
+  Settings,
+  Brain,
+};
+
+export default function Services() {
+  return (
+    <section id="services" className="py-20 sm:py-28 bg-bg">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-center mb-14"
+        >
+          <span className="text-xs font-bold text-accent uppercase tracking-widest">
+            What We Do
+          </span>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white mt-3 mb-4">
+            Technology <span className="gradient-text">Consulting</span>
+          </h2>
+          <p className="text-muted max-w-2xl mx-auto">
+            From cloud migration to AI implementation — we deliver consulting
+            services that transform how businesses operate, compete, and grow.
+          </p>
+        </motion.div>
+
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {SERVICES.map((service, i) => {
+            const Icon = ICON_MAP[service.icon];
+            return (
+              <motion.div
+                key={service.name}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="bg-card border border-border-color rounded-2xl p-6 card-hover group"
+              >
+                <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-4 group-hover:bg-accent/20 transition-colors">
+                  {Icon && <Icon className="w-6 h-6 text-accent" />}
+                </div>
+                <h3 className="text-lg font-bold text-white mb-2">{service.name}</h3>
+                <p className="text-sm text-muted leading-relaxed">{service.description}</p>
+              </motion.div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
